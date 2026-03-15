@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container text-center w-50 p-5 mt-5 border border-3 border-danger">
+  <h3>ADD BOOKS </h3>
+  <form method="post" enctype="multipart/form-data">
+       {% csrf_token %}
+       {{form|crispy}}
+        <input type="submit" class="btn btn-danger mt-5" >
+  </form>
+</div>
+<div>....
+</div>
+{% endblock %}
+
+
+<!--<!DOCTYPE html>-->
+<!--{% load static %}-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--    <link rel="stylesheet" href="{% static 'css/style.css' %}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<h2>Addbooks</h2>-->
+<!--</body>-->
+<!--</html>-->

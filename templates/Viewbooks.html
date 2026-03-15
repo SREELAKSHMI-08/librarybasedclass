@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container text-center w-75 p-5 mt-5 border border-danger">
+  <h3>Viewbooks</h3>
+
+<!--  list-->
+<!--<table>-->
+<!--    <ol>-->
+<!--        {% for i in books %}-->
+<!--             <li>Item</li>-->
+<!--             <ul>-->
+<!--                 <li>Title:{{i.title}}</li>-->
+<!--                 <li>Author:{{i.author}}</li>-->
+<!--                 <li>price:{{i.price}}</li>-->
+<!--             </ul>-->
+<!--        {% endfor %}-->
+<!--    </ol>-->
+<!--  </table>-->
+<!--</div>-->
+<!-- {{books}}-->
+
+
+
+  <table class="table table-bordered text-centered">
+    <tr>
+      <th>Image</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>pages</th>
+      <th>Price</th>
+      <th>Language</th>
+      <th>Actions</th>
+    </tr>
+
+  {% for i in books %}
+  <tr>
+    <td><img src="{{i.image.url}}" height="100px" width="100px"></td>
+    <td>{{i.title}}</td>
+    <td>{{i.author}}</td>
+    <td>{{i.pages}}</td>
+    <td>{{i.price}}</td>
+    <td>{{i.language}}</td>
+    <td><a class="btn btn-danger" href="{% url 'books:detail' i.id %}">Details</a>
+    <a class="btn btn-danger"  href="{% url 'books:edit' i.id %}">Edit</a>
+    <a class="btn btn-danger" href="{% url 'books:delete' i.id %}" >Delete</a></td>
+
+  </tr>
+    {% endfor %}
+    </table>
+</div>
+<div>...</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--{% load static %}-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--    <link rel="stylesheet" href="{% static 'css/style.css' %}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<h2>Viewbooks</h2>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+
+
+
+
+
